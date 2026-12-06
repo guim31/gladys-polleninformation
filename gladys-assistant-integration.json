@@ -1,177 +1,1136 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Polleninformation",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Pollen load and allergy risk in Austria, Germany and more, from the official EAN pollen service.",
+    "fr": "Charge pollinique et risque allergique en Autriche, Allemagne et plus, par le service officiel EAN.",
+    "de": "Pollenbelastung und Allergierisiko in Österreich, Deutschland und mehr vom offiziellen EAN-Dienst.",
+    "es": "Carga de polen y riesgo alérgico en Austria, Alemania y más, del servicio oficial de pólenes EAN."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
-  "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
-  "transports": ["local", "cloud"],
+  "docker_image": "ghcr.io/guim31/gladys-polleninformation:1.0.0",
+  "gladys_version": ">=5.3.0",
+  "cover_image": "https://raw.githubusercontent.com/guim31/gladys-polleninformation/main/cover.png",
+  "categories": ["environment"],
+  "transports": ["cloud"],
+  "countries": ["AT", "DE", "CH", "SE"],
+  "keywords": [
+    "pollen",
+    "allergy",
+    "hay fever",
+    "EAN",
+    "Pollenflug",
+    "pollens",
+    "allergie",
+    "polen"
+  ],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your key and your locations",
+        "fr": "Votre clé et vos lieux",
+        "de": "Dein Schlüssel und deine Orte",
+        "es": "Su clave y sus lugares"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Pollen load and allergy risk of the Austrian Pollen Information Service (EAN network). The API key is free for personal use, on request. Save, then create the devices in the Discover tab.",
+        "fr": "Charge pollinique et risque allergique du service autrichien d’information pollinique (réseau EAN). La clé d’API est gratuite pour un usage personnel, sur demande. Enregistrez, puis créez les appareils dans l’onglet Découverte.",
+        "de": "Pollenbelastung und Allergierisiko des Österreichischen Polleninformationsdienstes (EAN-Netz). Der API-Schlüssel ist für private Nutzung kostenlos, auf Anfrage. Speichere und lege dann die Geräte im Tab „Entdecken“ an.",
+        "es": "Carga de polen y riesgo alérgico del servicio austriaco de información polínica (red EAN). La clave de API es gratuita para uso personal, bajo petición. Guarde y, después, cree los dispositivos en la pestaña Descubrir."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.polleninformation.at/en/data-interface/request-an-api-key",
+          "label": {
+            "en": "Request an API key",
+            "fr": "Demander une clé d’API",
+            "de": "API-Schlüssel anfordern",
+            "es": "Solicitar una clave de API"
+          }
+        },
+        {
+          "url": "https://www.polleninformation.at/en/data-interface",
+          "label": {
+            "en": "Data interface and terms",
+            "fr": "Interface de données et conditions",
+            "de": "Datenschnittstelle und Bedingungen",
+            "es": "Interfaz de datos y condiciones"
+          }
+        },
+        {
+          "url": "https://github.com/guim31/gladys-polleninformation/blob/main/docs/en.md",
+          "label": {
+            "en": "Documentation",
+            "fr": "Documentation",
+            "de": "Dokumentation",
+            "es": "Documentación"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "api_key",
+      "type": "secret",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "API key",
+        "fr": "Clé d’API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      },
+      "description": {
+        "en": "The personal key Polleninformation sent you by e-mail.",
+        "fr": "La clé personnelle que Polleninformation vous a envoyée par e-mail.",
+        "de": "Der persönliche Schlüssel, den Polleninformation dir per E-Mail geschickt hat.",
+        "es": "La clave personal que Polleninformation le envió por correo."
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "locations",
+      "type": "string",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "Locations",
+        "fr": "Lieux",
+        "de": "Orte",
+        "es": "Lugares"
+      },
+      "description": {
+        "en": "Name: latitude, longitude, separated by « ; ». Add a country code to override the one below (Salzburg: 47.80, 13.04, AT). Up to 3.",
+        "fr": "Nom : latitude, longitude, séparés par « ; ». Ajoutez un code pays pour remplacer celui ci-dessous (Salzburg: 47.80, 13.04, AT). 3 au plus.",
+        "de": "Name: Breitengrad, Längengrad, getrennt durch „;“. Ein Ländercode ersetzt den unten (Salzburg: 47.80, 13.04, AT). Höchstens 3.",
+        "es": "Nombre: latitud, longitud, separados por « ; ». Añada un código de país para sustituir el de abajo (Salzburg: 47.80, 13.04, AT). Hasta 3."
+      },
+      "placeholder": {
+        "en": "Wien: 48.21, 16.37; München: 48.14, 11.58, DE",
+        "fr": "Wien: 48.21, 16.37; München: 48.14, 11.58, DE",
+        "de": "Wien: 48.21, 16.37; München: 48.14, 11.58, DE",
+        "es": "Wien: 48.21, 16.37; München: 48.14, 11.58, DE"
+      }
     },
     {
-      "key": "unit",
+      "key": "country",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
+      "default": "AT",
+      "label": {
+        "en": "Country",
+        "fr": "Pays",
+        "de": "Land",
+        "es": "País"
+      },
+      "description": {
+        "en": "Country of the forecast. In 2026 only Austria, Germany, Switzerland and Sweden returned data.",
+        "fr": "Pays de la prévision. En 2026, seuls l’Autriche, l’Allemagne, la Suisse et la Suède renvoyaient des données.",
+        "de": "Land der Vorhersage. 2026 lieferten nur Österreich, Deutschland, die Schweiz und Schweden Daten.",
+        "es": "País de la previsión. En 2026 solo Austria, Alemania, Suiza y Suecia devolvían datos."
+      },
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "AT",
+          "label": {
+            "en": "Austria",
+            "fr": "Autriche",
+            "de": "Österreich",
+            "es": "Austria"
+          }
+        },
+        {
+          "value": "DE",
+          "label": {
+            "en": "Germany",
+            "fr": "Allemagne",
+            "de": "Deutschland",
+            "es": "Alemania"
+          }
+        },
+        {
+          "value": "CH",
+          "label": {
+            "en": "Switzerland",
+            "fr": "Suisse",
+            "de": "Schweiz",
+            "es": "Suiza"
+          }
+        },
+        {
+          "value": "SE",
+          "label": {
+            "en": "Sweden",
+            "fr": "Suède",
+            "de": "Schweden",
+            "es": "Suecia"
+          }
+        },
+        {
+          "value": "ES",
+          "label": {
+            "en": "Spain",
+            "fr": "Espagne",
+            "de": "Spanien",
+            "es": "España"
+          }
+        },
+        {
+          "value": "FR",
+          "label": {
+            "en": "France",
+            "fr": "France",
+            "de": "Frankreich",
+            "es": "Francia"
+          }
+        },
+        {
+          "value": "GB",
+          "label": {
+            "en": "United Kingdom",
+            "fr": "Royaume-Uni",
+            "de": "Vereinigtes Königreich",
+            "es": "Reino Unido"
+          }
+        },
+        {
+          "value": "IT",
+          "label": {
+            "en": "Italy",
+            "fr": "Italie",
+            "de": "Italien",
+            "es": "Italia"
+          }
+        },
+        {
+          "value": "LV",
+          "label": {
+            "en": "Latvia",
+            "fr": "Lettonie",
+            "de": "Lettland",
+            "es": "Letonia"
+          }
+        },
+        {
+          "value": "LT",
+          "label": {
+            "en": "Lithuania",
+            "fr": "Lituanie",
+            "de": "Litauen",
+            "es": "Lituania"
+          }
+        },
+        {
+          "value": "PL",
+          "label": {
+            "en": "Poland",
+            "fr": "Pologne",
+            "de": "Polen",
+            "es": "Polonia"
+          }
+        },
+        {
+          "value": "TR",
+          "label": {
+            "en": "Türkiye",
+            "fr": "Turquie",
+            "de": "Türkei",
+            "es": "Turquía"
+          }
+        },
+        {
+          "value": "UA",
+          "label": {
+            "en": "Ukraine",
+            "fr": "Ukraine",
+            "de": "Ukraine",
+            "es": "Ucrania"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
+      "key": "pollens",
+      "type": "multi_select",
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": [],
+      "label": {
+        "en": "Pollens followed",
+        "fr": "Pollens suivis",
+        "de": "Verfolgte Pollen",
+        "es": "Pólenes seguidos"
+      },
+      "description": {
+        "en": "Leave empty to follow every pollen of the country. Your choice also sets the dominant pollen and the triggers.",
+        "fr": "Laissez vide pour suivre tous les pollens du pays. Votre choix vaut aussi pour le pollen dominant et les déclencheurs.",
+        "de": "Leer lassen, um alle Pollen des Landes zu verfolgen. Deine Wahl gilt auch für den Hauptpollen und die Auslöser.",
+        "es": "Déjelo vacío para seguir todos los pólenes del país. Su elección vale también para el polen dominante y los disparadores."
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "en": "Alder (Alnus)",
+            "fr": "Aulne (Alnus)",
+            "de": "Erle (Alnus)",
+            "es": "Aliso (Alnus)"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "Birch (Betula)",
+            "fr": "Bouleau (Betula)",
+            "de": "Birke (Betula)",
+            "es": "Abedul (Betula)"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "Hazel (Corylus)",
+            "fr": "Noisetier (Corylus)",
+            "de": "Hasel (Corylus)",
+            "es": "Avellano (Corylus)"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "Ash (Fraxinus)",
+            "fr": "Frêne (Fraxinus)",
+            "de": "Esche (Fraxinus)",
+            "es": "Fresno (Fraxinus)"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "Grasses (Poaceae)",
+            "fr": "Graminées (Poaceae)",
+            "de": "Gräser (Poaceae)",
+            "es": "Gramíneas (Poaceae)"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "Ragweed (Ambrosia)",
+            "fr": "Ambroisie (Ambrosia)",
+            "de": "Ragweed (Ambrosia)",
+            "es": "Ambrosía (Ambrosia)"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "en": "Mugwort (Artemisia)",
+            "fr": "Armoise (Artemisia)",
+            "de": "Beifuß (Artemisia)",
+            "es": "Artemisa (Artemisia)"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "Nettle (Urticaceae)",
+            "fr": "Ortie (Urticaceae)",
+            "de": "Nessel (Urticaceae)",
+            "es": "Ortiga (Urticaceae)"
+          }
+        },
+        {
+          "value": "16",
+          "label": {
+            "en": "Plane tree (Platanus)",
+            "fr": "Platane (Platanus)",
+            "de": "Platane (Platanus)",
+            "es": "Plátano (Platanus)"
+          }
+        },
+        {
+          "value": "17",
+          "label": {
+            "en": "Cypress (Cupressaceae)",
+            "fr": "Cyprès (Cupressaceae)",
+            "de": "Zypressen (Cupressaceae)",
+            "es": "Ciprés (Cupressaceae)"
+          }
+        },
+        {
+          "value": "18",
+          "label": {
+            "en": "Olive (Olea)",
+            "fr": "Olivier (Olea)",
+            "de": "Ölbaum (Olea)",
+            "es": "Olivo (Olea)"
+          }
+        },
+        {
+          "value": "23",
+          "label": {
+            "en": "Alternaria (mould)",
+            "fr": "Alternaria (moisissure)",
+            "de": "Alternaria (Pilzsporen)",
+            "es": "Alternaria (moho)"
+          }
+        },
+        {
+          "value": "291",
+          "label": {
+            "en": "Rye (Secale)",
+            "fr": "Seigle (Secale)",
+            "de": "Roggen (Secale)",
+            "es": "Centeno (Secale)"
+          }
+        },
+        {
+          "value": "320",
+          "label": {
+            "en": "Plantain (Plantago)",
+            "fr": "Plantain (Plantago)",
+            "de": "Wegerich (Plantago)",
+            "es": "Llantén (Plantago)"
+          }
+        },
+        {
+          "value": "326",
+          "label": {
+            "en": "Sweet chestnut (Castanea)",
+            "fr": "Châtaignier (Castanea)",
+            "de": "Edelkastanie (Castanea)",
+            "es": "Castaño (Castanea)"
+          }
+        },
+        {
+          "value": "355",
+          "label": {
+            "en": "Lime tree (Tilia)",
+            "fr": "Tilleul (Tilia)",
+            "de": "Linde (Tilia)",
+            "es": "Tilo (Tilia)"
+          }
+        },
+        {
+          "value": "356",
+          "label": {
+            "en": "Dock (Rumex)",
+            "fr": "Oseille (Rumex)",
+            "de": "Ampfer (Rumex)",
+            "es": "Acedera (Rumex)"
+          }
+        },
+        {
+          "value": "1107",
+          "label": {
+            "en": "Tree of heaven (Ailanthus)",
+            "fr": "Ailante (Ailanthus)",
+            "de": "Götterbaum (Ailanthus)",
+            "es": "Ailanto (Ailanthus)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "forecast_days",
+      "type": "select",
+      "required": false,
+      "default": "2",
+      "label": {
+        "en": "Days per pollen",
+        "fr": "Jours par pollen",
+        "de": "Tage pro Pollenart",
+        "es": "Días por polen"
+      },
+      "description": {
+        "en": "One feature per pollen and per day: today only, or up to 3 more days.",
+        "fr": "Une fonctionnalité par pollen et par jour : aujourd’hui seulement, ou jusqu’à 3 jours de plus.",
+        "de": "Eine Funktion pro Pollenart und Tag: nur heute oder bis zu 3 weitere Tage.",
+        "es": "Una función por polen y por día: solo hoy o hasta 3 días más."
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "en": "Today",
+            "fr": "Aujourd’hui",
+            "de": "Heute",
+            "es": "Hoy"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "Today and tomorrow",
+            "fr": "Aujourd’hui et demain",
+            "de": "Heute und morgen",
+            "es": "Hoy y mañana"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3 days",
+            "fr": "3 jours",
+            "de": "3 Tage",
+            "es": "3 días"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4 days",
+            "fr": "4 jours",
+            "de": "4 Tage",
+            "es": "4 días"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_hours",
+      "type": "select",
+      "required": false,
+      "default": "4",
+      "label": {
+        "en": "Refresh interval",
+        "fr": "Fréquence de mise à jour",
+        "de": "Aktualisierungsintervall",
+        "es": "Frecuencia de actualización"
+      },
+      "description": {
+        "en": "One request per location. The service asks for about one every 4 hours and may block heavier use.",
+        "fr": "Une requête par lieu. Le service demande environ une requête toutes les 4 heures et peut bloquer un usage plus intensif.",
+        "de": "Eine Anfrage pro Ort. Der Dienst bittet um etwa eine alle 4 Stunden und kann stärkere Nutzung sperren.",
+        "es": "Una petición por lugar. El servicio pide una cada 4 horas aproximadamente y puede bloquear un uso mayor."
+      },
+      "options": [
+        {
+          "value": "3",
+          "label": {
+            "en": "Every 3 hours",
+            "fr": "Toutes les 3 heures",
+            "de": "Alle 3 Stunden",
+            "es": "Cada 3 horas"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "Every 4 hours (recommended)",
+            "fr": "Toutes les 4 heures (recommandé)",
+            "de": "Alle 4 Stunden (empfohlen)",
+            "es": "Cada 4 horas (recomendado)"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "Every 6 hours",
+            "fr": "Toutes les 6 heures",
+            "de": "Alle 6 Stunden",
+            "es": "Cada 6 horas"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "Every 8 hours",
+            "fr": "Toutes les 8 heures",
+            "de": "Alle 8 Stunden",
+            "es": "Cada 8 horas"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "Every 12 hours",
+            "fr": "Toutes les 12 heures",
+            "de": "Alle 12 Stunden",
+            "es": "Cada 12 horas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "required": false,
+      "default": "fr",
+      "label": {
+        "en": "Language of the names and messages",
+        "fr": "Langue des noms et des messages",
+        "de": "Sprache der Namen und Meldungen",
+        "es": "Idioma de los nombres y mensajes"
+      },
+      "description": {
+        "en": "Names of the devices and features (set when they are created), scene texts.",
+        "fr": "Noms des appareils et des fonctionnalités (fixés à leur création), textes des scènes.",
+        "de": "Namen der Geräte und Funktionen (beim Anlegen festgelegt), Szenentexte.",
+        "es": "Nombres de los dispositivos y funciones (fijados al crearlos), textos de las escenas."
+      },
+      "options": [
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "check_key",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Check the key",
+        "fr": "Vérifier la clé",
+        "de": "Schlüssel prüfen",
+        "es": "Comprobar la clave"
+      },
+      "description": {
+        "en": "Asks the forecast of the first location and says whether the key works and how many pollens it returns.",
+        "fr": "Demande la prévision du premier lieu et dit si la clé marche et combien de pollens elle renvoie.",
+        "de": "Fragt die Vorhersage des ersten Orts ab und sagt, ob der Schlüssel geht und wie viele Pollenarten kommen.",
+        "es": "Pide la previsión del primer lugar e indica si la clave funciona y cuántos pólenes devuelve."
+      }
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "pollen_level_reached",
+      "label": {
+        "en": "Pollen load reaches a level",
+        "fr": "Charge pollinique atteinte",
+        "de": "Pollenbelastung erreicht",
+        "es": "Carga de polen alcanzada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Once a day, when the load of a followed pollen reaches the level, today or in tomorrow’s forecast.",
+        "fr": "Une fois par jour, quand la charge d’un pollen suivi atteint le niveau, aujourd’hui ou dans la prévision de demain.",
+        "de": "Einmal am Tag, wenn die Belastung einer verfolgten Pollenart die Stufe erreicht, heute oder in der Vorhersage für morgen.",
+        "es": "Una vez al día, cuando la carga de un polen seguido alcanza el nivel, hoy o en la previsión de mañana."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "location",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "required": true,
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
         },
         {
-          "key": "target",
+          "key": "pollen",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "required": false,
+          "label": {
+            "en": "Pollens (empty: any)",
+            "fr": "Pollens (vide : tous)",
+            "de": "Pollen (leer: alle)",
+            "es": "Pólenes (vacío: todos)"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "1",
+              "label": {
+                "en": "Alder (Alnus)",
+                "fr": "Aulne (Alnus)",
+                "de": "Erle (Alnus)",
+                "es": "Aliso (Alnus)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Birch (Betula)",
+                "fr": "Bouleau (Betula)",
+                "de": "Birke (Betula)",
+                "es": "Abedul (Betula)"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "Hazel (Corylus)",
+                "fr": "Noisetier (Corylus)",
+                "de": "Hasel (Corylus)",
+                "es": "Avellano (Corylus)"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "Ash (Fraxinus)",
+                "fr": "Frêne (Fraxinus)",
+                "de": "Esche (Fraxinus)",
+                "es": "Fresno (Fraxinus)"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "en": "Grasses (Poaceae)",
+                "fr": "Graminées (Poaceae)",
+                "de": "Gräser (Poaceae)",
+                "es": "Gramíneas (Poaceae)"
+              }
+            },
+            {
+              "value": "6",
+              "label": {
+                "en": "Ragweed (Ambrosia)",
+                "fr": "Ambroisie (Ambrosia)",
+                "de": "Ragweed (Ambrosia)",
+                "es": "Ambrosía (Ambrosia)"
+              }
+            },
+            {
+              "value": "7",
+              "label": {
+                "en": "Mugwort (Artemisia)",
+                "fr": "Armoise (Artemisia)",
+                "de": "Beifuß (Artemisia)",
+                "es": "Artemisa (Artemisia)"
+              }
+            },
+            {
+              "value": "15",
+              "label": {
+                "en": "Nettle (Urticaceae)",
+                "fr": "Ortie (Urticaceae)",
+                "de": "Nessel (Urticaceae)",
+                "es": "Ortiga (Urticaceae)"
+              }
+            },
+            {
+              "value": "16",
+              "label": {
+                "en": "Plane tree (Platanus)",
+                "fr": "Platane (Platanus)",
+                "de": "Platane (Platanus)",
+                "es": "Plátano (Platanus)"
+              }
+            },
+            {
+              "value": "17",
+              "label": {
+                "en": "Cypress (Cupressaceae)",
+                "fr": "Cyprès (Cupressaceae)",
+                "de": "Zypressen (Cupressaceae)",
+                "es": "Ciprés (Cupressaceae)"
+              }
+            },
+            {
+              "value": "18",
+              "label": {
+                "en": "Olive (Olea)",
+                "fr": "Olivier (Olea)",
+                "de": "Ölbaum (Olea)",
+                "es": "Olivo (Olea)"
+              }
+            },
+            {
+              "value": "23",
+              "label": {
+                "en": "Alternaria (mould)",
+                "fr": "Alternaria (moisissure)",
+                "de": "Alternaria (Pilzsporen)",
+                "es": "Alternaria (moho)"
+              }
+            },
+            {
+              "value": "291",
+              "label": {
+                "en": "Rye (Secale)",
+                "fr": "Seigle (Secale)",
+                "de": "Roggen (Secale)",
+                "es": "Centeno (Secale)"
+              }
+            },
+            {
+              "value": "320",
+              "label": {
+                "en": "Plantain (Plantago)",
+                "fr": "Plantain (Plantago)",
+                "de": "Wegerich (Plantago)",
+                "es": "Llantén (Plantago)"
+              }
+            },
+            {
+              "value": "326",
+              "label": {
+                "en": "Sweet chestnut (Castanea)",
+                "fr": "Châtaignier (Castanea)",
+                "de": "Edelkastanie (Castanea)",
+                "es": "Castaño (Castanea)"
+              }
+            },
+            {
+              "value": "355",
+              "label": {
+                "en": "Lime tree (Tilia)",
+                "fr": "Tilleul (Tilia)",
+                "de": "Linde (Tilia)",
+                "es": "Tilo (Tilia)"
+              }
+            },
+            {
+              "value": "356",
+              "label": {
+                "en": "Dock (Rumex)",
+                "fr": "Oseille (Rumex)",
+                "de": "Ampfer (Rumex)",
+                "es": "Acedera (Rumex)"
+              }
+            },
+            {
+              "value": "1107",
+              "label": {
+                "en": "Tree of heaven (Ailanthus)",
+                "fr": "Ailante (Ailanthus)",
+                "de": "Götterbaum (Ailanthus)",
+                "es": "Ailanto (Ailanthus)"
+              }
+            }
+          ]
+        },
+        {
+          "key": "level",
+          "type": "select",
+          "required": true,
+          "default": "3",
+          "label": {
+            "en": "Level reached",
+            "fr": "Niveau atteint",
+            "de": "Erreichte Stufe",
+            "es": "Nivel alcanzado"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "1 — low",
+                "fr": "1 — faible",
+                "de": "1 — gering",
+                "es": "1 — baja"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "2 — moderate",
+                "fr": "2 — moyenne",
+                "de": "2 — mäßig",
+                "es": "2 — moderada"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "3 — high",
+                "fr": "3 — forte",
+                "de": "3 — hoch",
+                "es": "3 — alta"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "4 — very high",
+                "fr": "4 — très forte",
+                "de": "4 — sehr hoch",
+                "es": "4 — muy alta"
+              }
+            }
+          ]
+        },
+        {
+          "key": "day",
+          "type": "select",
+          "required": false,
+          "default": "today",
+          "label": {
+            "en": "Day",
+            "fr": "Jour",
+            "de": "Tag",
+            "es": "Día"
+          },
+          "options": [
+            {
+              "value": "today",
+              "label": {
+                "en": "Today",
+                "fr": "Aujourd’hui",
+                "de": "Heute",
+                "es": "Hoy"
+              }
+            },
+            {
+              "value": "tomorrow",
+              "label": {
+                "en": "Tomorrow",
+                "fr": "Demain",
+                "de": "Morgen",
+                "es": "Mañana"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "location_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
+        },
+        {
+          "key": "pollen_name",
+          "type": "string",
+          "label": {
+            "en": "Pollen",
+            "fr": "Pollen",
+            "de": "Pollen",
+            "es": "Polen"
+          }
+        },
+        {
+          "key": "load",
+          "type": "number",
+          "label": {
+            "en": "Load (0-4)",
+            "fr": "Charge (0-4)",
+            "de": "Belastung (0-4)",
+            "es": "Carga (0-4)"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Sentence",
+            "fr": "Phrase",
+            "de": "Satz",
+            "es": "Frase"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_pollen_forecast",
+      "timeout_seconds": 10,
+      "label": {
+        "en": "Get the pollen forecast",
+        "fr": "Lire la prévision pollinique",
+        "de": "Pollenvorhersage abrufen",
+        "es": "Obtener la previsión de polen"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Allergy risk, dominant pollen and a sentence listing the pollens of a location, today or tomorrow.",
+        "fr": "Risque allergique, pollen dominant et une phrase listant les pollens d’un lieu, aujourd’hui ou demain.",
+        "de": "Allergierisiko, Hauptpollen und ein Satz mit den Pollen eines Orts, heute oder morgen.",
+        "es": "Riesgo alérgico, polen dominante y una frase con los pólenes de un lugar, hoy o mañana."
+      },
       "fields": [
         {
-          "key": "device",
+          "key": "location",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
+        },
+        {
+          "key": "day",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Day (empty: today)",
+            "fr": "Jour (vide : aujourd’hui)",
+            "de": "Tag (leer: heute)",
+            "es": "Día (vacío: hoy)"
+          },
+          "options": [
+            {
+              "value": "today",
+              "label": {
+                "en": "Today",
+                "fr": "Aujourd’hui",
+                "de": "Heute",
+                "es": "Hoy"
+              }
+            },
+            {
+              "value": "tomorrow",
+              "label": {
+                "en": "Tomorrow",
+                "fr": "Demain",
+                "de": "Morgen",
+                "es": "Mañana"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "location_name",
+          "type": "string",
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
+        },
+        {
+          "key": "allergy_risk",
+          "type": "number",
+          "label": {
+            "en": "Allergy risk (0-10, -1 unknown)",
+            "fr": "Risque allergique (0-10, -1 inconnu)",
+            "de": "Allergierisiko (0-10, -1 unbekannt)",
+            "es": "Riesgo alérgico (0-10, -1 desconocido)"
+          }
+        },
+        {
+          "key": "max_load",
+          "type": "number",
+          "label": {
+            "en": "Highest pollen load (0-4)",
+            "fr": "Charge pollinique maximale (0-4)",
+            "de": "Höchste Pollenbelastung (0-4)",
+            "es": "Carga de polen máxima (0-4)"
+          }
+        },
+        {
+          "key": "dominant_pollen",
+          "type": "string",
+          "label": {
+            "en": "Dominant pollen",
+            "fr": "Pollen dominant",
+            "de": "Hauptpollen",
+            "es": "Polen dominante"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Sentence",
+            "fr": "Phrase",
+            "de": "Satz",
+            "es": "Frase"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "pollen_forecast",
+      "label": {
+        "en": "Pollen forecast",
+        "fr": "Prévision pollinique",
+        "de": "Pollenvorhersage",
+        "es": "Previsión de polen"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Allergy risk, dominant pollen, hourly risk of the day and the pollens in the air.",
+        "fr": "Risque allergique, pollen dominant, risque heure par heure et pollens dans l’air.",
+        "de": "Allergierisiko, Hauptpollen, stündliches Risiko des Tages und Pollen in der Luft.",
+        "es": "Riesgo alérgico, polen dominante, riesgo por horas y pólenes en el aire."
+      },
+      "icon": "feather",
+      "settings": [
+        {
+          "key": "location",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          },
+          "description": {
+            "en": "Leave empty for the first location created.",
+            "fr": "Laissez vide pour le premier lieu créé.",
+            "de": "Leer lassen für den zuerst angelegten Ort.",
+            "es": "Déjelo vacío para el primer lugar creado."
+          }
+        },
+        {
+          "key": "show_chart",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "label": {
+            "en": "Show the hourly chart",
+            "fr": "Afficher le graphique horaire",
+            "de": "Stundendiagramm anzeigen",
+            "es": "Mostrar el gráfico por horas"
+          }
+        },
+        {
+          "key": "show_link",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "label": {
+            "en": "Show the website button",
+            "fr": "Afficher le bouton du site",
+            "de": "Website-Schaltfläche anzeigen",
+            "es": "Mostrar el botón del sitio web"
+          }
+        }
+      ]
     }
   ]
 }

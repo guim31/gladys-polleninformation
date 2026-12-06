@@ -1,0 +1,13 @@
+{
+  "invalidKey": {
+    "error": "invalid api key"
+  },
+  "rateLimited": {
+    "error": "rate limit exceeded"
+  },
+  "emptyCountry": {
+    "contamination": [],
+    "allergyrisk": {},
+    "allergyrisk_hourly": {}
+  }
+}
