@@ -339,3 +339,15 @@ test('a long dominant pollen name still fits the value tile', async (t) => {
   const tile = ack.data.content.components.find((c) => c.icon === 'feather' && c.type === 'value');
   assert.equal(tile.value, 'Sweet chest…');
 });
+
+test('a refused request: its own status, cleared by the next success', async (t) => {
+  const world = await createWorld({ config: { refresh_hours: '3' } });
+  t.after(() => world.app.stop());
+  await create(world, WIEN_ID);
+  world.api.down = 400;
+  await tick(world, 3 * 60);
+  assert.match(world.fake.connectionStatus.message.en, /refuses the request for Wien/);
+  world.api.down = false;
+  await tick(world, 12 * 60);
+  assert.deepEqual(world.fake.connectionStatus, { connected: true });
+});

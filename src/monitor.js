@@ -279,6 +279,7 @@ export class Monitor {
       this.dirty = true;
       this.nextAttempt.delete(location.id);
       this.recovered(`nodata:${location.id}`, `${location.name}: pollen data again`);
+      this.recovered(`request:${location.id}`, `${location.name}: request accepted again`);
       this.recovered('quota', 'Polleninformation accepts requests again');
       this.refreshWidget();
     } catch (err) {
@@ -298,10 +299,12 @@ export class Monitor {
         break;
       case 'nodata':
         this.nextAttempt.set(location.id, now + this.timings.noDataRetryMs);
+        this.failures.delete(`request:${location.id}`);
         this.failed(`nodata:${location.id}`, `${location.name}: ${err.message}`);
         break;
       case 'request':
         this.nextAttempt.set(location.id, now + this.timings.noDataRetryMs);
+        this.failures.delete(`nodata:${location.id}`);
         this.failed(`request:${location.id}`, `${location.name}: request refused, ${err.message}`);
         break;
       default:
@@ -677,6 +680,7 @@ export class Monitor {
       }
       if (err.kind === 'quota') {
         this.quotaUntil = this.now() + this.timings.quotaMs;
+        this.failed('quota', `Polleninformation: ${err.message}, waiting an hour`);
         throw new ActionFailure(render(ACTION, 'quota'));
       }
       if (err.kind === 'nodata') {
