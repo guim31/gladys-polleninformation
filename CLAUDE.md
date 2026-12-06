@@ -269,7 +269,7 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
   (doc : polleninformation.at/en/data-interface). Clé personnelle gratuite sur demande, **usage
   commercial interdit**, attribution « Austrian Pollen Information Service, www.polleninformation.at »
   pour une appli publique (légende du widget). Environ une requête toutes les 4 h : jamais moins de
-  3 h, 5 lieux au plus, et seuls les lieux créés sont réinterrogés.
+  3 h, 3 lieux au plus (et 300 états par minute du cœur), et seuls les lieux créés sont réinterrogés.
 - La clé est dans l'URL : **ne jamais journaliser l'URL** ni la mettre dans un message d'erreur.
 - Réponse : `contamination[]` (`poll_id`, `poll_title`, `contamination_1..4` de 0 à 4), `allergyrisk`
   (`allergyrisk_1..4` de 0 à 10), `allergyrisk_hourly` (`_1..4`, 24 valeurs). Mauvaise clé :

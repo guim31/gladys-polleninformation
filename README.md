@@ -57,7 +57,7 @@ The documentation in [English](docs/en.md), [French](docs/fr.md),
 
 - One `GET https://www.polleninformation.at/api/forecast/public` per location
   and per refresh (every 3 to 12 hours, 4 by default, as the service asks), for
-  the created locations only, plus one when a location is added. The key is in
+  the created locations only, plus one for a location without a forecast yet (Discover tab). The key is in
   the query string, as documented: the URL is never logged.
 - The forecasts are kept in `/data`: a restart asks nothing. After midnight,
   yesterday's "tomorrow" becomes today's value until the next request. A
@@ -73,7 +73,7 @@ The documentation in [English](docs/en.md), [French](docs/fr.md),
 - Developed without a key; the HTTP status of the errors is not documented
   (a wrong key is recognised by its message).
 - In 2026, only Austria, Germany, Switzerland and Sweden returned data.
-- 5 locations at most (fair use). Non-commercial use only, as the terms of the
+- 3 locations at most (fair use). Non-commercial use only, as the terms of the
   service require.
 
 ## Development

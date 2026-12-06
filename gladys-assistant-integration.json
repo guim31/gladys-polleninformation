@@ -99,10 +99,10 @@
         "es": "Lugares"
       },
       "description": {
-        "en": "Name: latitude, longitude, separated by « ; ». Add a country code to override the one below (Salzburg: 47.80, 13.04, AT). Up to 5.",
-        "fr": "Nom : latitude, longitude, séparés par « ; ». Ajoutez un code pays pour remplacer celui ci-dessous (Salzburg: 47.80, 13.04, AT). 5 au plus.",
-        "de": "Name: Breitengrad, Längengrad, getrennt durch „;“. Ein Ländercode ersetzt den unten (Salzburg: 47.80, 13.04, AT). Höchstens 5.",
-        "es": "Nombre: latitud, longitud, separados por « ; ». Añada un código de país para sustituir el de abajo (Salzburg: 47.80, 13.04, AT). Hasta 5."
+        "en": "Name: latitude, longitude, separated by « ; ». Add a country code to override the one below (Salzburg: 47.80, 13.04, AT). Up to 3.",
+        "fr": "Nom : latitude, longitude, séparés par « ; ». Ajoutez un code pays pour remplacer celui ci-dessous (Salzburg: 47.80, 13.04, AT). 3 au plus.",
+        "de": "Name: Breitengrad, Längengrad, getrennt durch „;“. Ein Ländercode ersetzt den unten (Salzburg: 47.80, 13.04, AT). Höchstens 3.",
+        "es": "Nombre: latitud, longitud, separados por « ; ». Añada un código de país para sustituir el de abajo (Salzburg: 47.80, 13.04, AT). Hasta 3."
       },
       "placeholder": {
         "en": "Wien: 48.21, 16.37; München: 48.14, 11.58, DE",

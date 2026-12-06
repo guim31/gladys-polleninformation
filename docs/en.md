@@ -38,7 +38,7 @@ save. Then create the devices in the **Discover** tab.
 | Setting          | Default         | Meaning                                                                       |
 | ---------------- | --------------- | ----------------------------------------------------------------------------- |
 | API key          | —               | The personal key the service sent you.                                        |
-| Locations        | —               | The places to watch, see below. Up to 5.                                      |
+| Locations        | —               | The places to watch, see below. Up to 3.                                      |
 | Country          | Austria         | Country of the forecast, for the locations without their own country code.    |
 | Pollens followed | (empty)         | Empty: every pollen of the country. Your choice also sets dominant, triggers. |
 | Days per pollen  | Today, tomorrow | One feature per pollen and per day: 1 to 4 days.                              |
@@ -116,7 +116,7 @@ models and the symptom diaries of the Pollen diary). The terms of the service:
 - the key is personal and free for non-commercial use; commercial use is not allowed;
 - about one request every 4 hours is enough, and the service may block disproportionate use: the
   integration asks every 4 hours by default, never more often than every 3 hours, and only for the
-  locations whose device exists (plus a single request when a location is added);
+  locations whose device exists (plus one request for a location without a forecast yet, to fill the Discover tab);
 - the origin of the data is named, as the terms ask for public applications (widget caption).
 
 The countries accepted by the API are AT, CH, DE, ES, FR, GB, IT, LV, LT, PL, SE, TR and UA, but in

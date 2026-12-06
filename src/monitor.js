@@ -61,9 +61,6 @@ export const DEFAULT_TIMINGS = {
   noDataRetryMs: 12 * HOUR,
   heartbeatMs: 12 * HOUR,
 };
-// A forecast is asked again a little before its age reaches the interval, so
-// the timer never pushes it to the next tick.
-const EARLY_MS = 6 * MINUTE;
 const MAX_STRING = 1000;
 
 const text = (value) => String(value ?? '').slice(0, MAX_STRING);
@@ -90,6 +87,8 @@ export class Monitor {
     this.failures = new Set();
     this.keyRefused = false;
     this.quotaUntil = 0;
+    // An outage pauses every request (not one location after another).
+    this.outageUntil = 0;
     this.devices = new Map();
     this.timer = null;
     this.cycling = null;
@@ -237,14 +236,17 @@ export class Monitor {
 
   async refreshLocation(location, now) {
     const entry = this.data.locations[location.id];
-    const fresh = this.matches(location, entry) && entry.language === this.config.language;
+    // A new language does not ask again: only the titles of unknown pollens
+    // depend on it, and they follow at the next refresh.
+    const fresh = this.matches(location, entry);
     const due = this.devices.has(location.id)
-      ? !fresh || now - entry.at >= this.config.refreshHours * HOUR - EARLY_MS
+      ? !fresh || now - entry.at >= this.config.refreshHours * HOUR
       : !fresh;
     if (
       !due ||
       (this.nextAttempt.get(location.id) ?? 0) > now ||
       this.outage ||
+      this.outageUntil > now ||
       this.blocked(now)
     ) {
       return;
@@ -261,7 +263,9 @@ export class Monitor {
       const before = JSON.stringify(entry?.forecast?.pollens?.map((pollen) => pollen.id));
       this.data.locations[location.id] = {
         at: now,
-        day: localDay(now),
+        // The day of the answer, read after it: a request sent just before
+        // midnight may come back after.
+        day: localDay(this.now()),
         lat: location.lat,
         lon: location.lon,
         country: location.country,
@@ -293,12 +297,15 @@ export class Monitor {
         this.failed('quota', `Polleninformation: ${err.message}, waiting an hour`);
         break;
       case 'nodata':
-      case 'request':
         this.nextAttempt.set(location.id, now + this.timings.noDataRetryMs);
         this.failed(`nodata:${location.id}`, `${location.name}: ${err.message}`);
         break;
+      case 'request':
+        this.nextAttempt.set(location.id, now + this.timings.noDataRetryMs);
+        this.failed(`request:${location.id}`, `${location.name}: request refused, ${err.message}`);
+        break;
       default:
-        this.nextAttempt.set(location.id, now + this.timings.retryMs);
+        this.outageUntil = now + this.timings.retryMs;
         this.outage = err;
     }
   }
@@ -338,8 +345,12 @@ export class Monitor {
     }
     if (this.outage) {
       this.failed('service', `Polleninformation unreachable: ${this.outage.message}`);
-    } else if (this.attempts > 0) {
+    } else if (this.attempts > 0 || this.outageUntil <= now) {
+      // A success, or nothing left to retry (the location gone, or fresh).
       this.recovered('service', 'Polleninformation answers again');
+    }
+    if (this.quotaUntil <= now) {
+      this.failures.delete('quota');
     }
     if (discover || this.pendingDiscover) {
       this.pendingDiscover = false;
@@ -375,9 +386,15 @@ export class Monitor {
       const missing = config.locations
         .filter((location) => this.failures.has(`nodata:${location.id}`))
         .map((location) => location.name);
+      const refused = config.locations
+        .filter((location) => this.failures.has(`request:${location.id}`))
+        .map((location) => location.name);
       if (missing.length > 0) {
         key = 'noData';
         values = { names: missing.join(', ').slice(0, 80) };
+      } else if (refused.length > 0) {
+        key = 'refused';
+        values = { names: refused.join(', ').slice(0, 80) };
       }
     }
     const signature = JSON.stringify([connected, key, values]);
@@ -637,6 +654,10 @@ export class Monitor {
       throw new ActionFailure(render(ACTION, 'noLocations'));
     }
     const values = { location: location.name };
+    if (this.quotaUntil > this.now()) {
+      // The service is already refusing: a press would only prolong it.
+      throw new ActionFailure(render(ACTION, 'quota'));
+    }
     try {
       const forecast = await this.checkApi.forecast({
         key: config.apiKey,
@@ -655,6 +676,7 @@ export class Monitor {
         throw new ActionFailure(render(ACTION, 'badKey'));
       }
       if (err.kind === 'quota') {
+        this.quotaUntil = this.now() + this.timings.quotaMs;
         throw new ActionFailure(render(ACTION, 'quota'));
       }
       if (err.kind === 'nodata') {

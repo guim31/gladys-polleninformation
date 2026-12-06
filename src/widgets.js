@@ -132,7 +132,8 @@ function locationContent(monitor, id, language, settings) {
       view.dominant
         ? pollenName(view.dominant.id, language, view.dominant.title)
         : t(TEXT.none, language),
-      30,
+      // A value tile shows 12 characters.
+      12,
     ),
     icon: 'feather',
   });

@@ -27,7 +27,7 @@ test('locations not understood, or beyond the limit, are reported', () => {
   );
   assert.equal(locations.length, MAX_LOCATIONS);
   assert.deepEqual(invalid.slice(0, 3), ['Nowhere', 'Pole: 91, 0', 'Mars: 1, 2, XX']);
-  assert.match(invalid[3], /\(> 5\)$/);
+  assert.match(invalid[3], /\(> 3\)$/);
 });
 
 test('defaults, and unknown values fall back to them', () => {

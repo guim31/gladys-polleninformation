@@ -41,7 +41,7 @@ export class PollenError extends Error {
 }
 
 const KEY_ERROR = /api ?key|apikey|unauthori[sz]ed|forbidden/i;
-const QUOTA_ERROR = /rate|limit|too many|quota|block/i;
+const QUOTA_ERROR = /rate[- ]?limit|too many|quota|blocked/i;
 
 /** A value of the answer on its scale, rounded; null when absent or not a number. */
 function level(value, max) {

@@ -135,6 +135,8 @@ export const STATUS = {
     noLocations: 'No location yet: add one in the configuration (Name: latitude, longitude).',
     invalidLocations: 'Locations not understood: {names}. Format: Name: latitude, longitude.',
     noData: 'No pollen data for {names}: the service does not cover this country or this place.',
+    refused:
+      'Polleninformation refuses the request for {names}: check the position and the country.',
     initFailed: 'The integration could not start: see its logs.',
   },
   fr: {
@@ -150,6 +152,7 @@ export const STATUS = {
     invalidLocations: 'Lieux non compris : {names}. Format : Nom : latitude, longitude.',
     noData:
       'Pas de données polliniques pour {names} : le service ne couvre pas ce pays ou cet endroit.',
+    refused: 'Polleninformation refuse la requête pour {names} : vérifiez la position et le pays.',
     initFailed: 'L’intégration n’a pas pu démarrer : consultez ses journaux.',
   },
   de: {
@@ -164,6 +167,7 @@ export const STATUS = {
       'Noch kein Ort: Füge einen in der Konfiguration hinzu (Name: Breitengrad, Längengrad).',
     invalidLocations: 'Nicht verstandene Orte: {names}. Format: Name: Breitengrad, Längengrad.',
     noData: 'Keine Pollendaten für {names}: Der Dienst deckt dieses Land oder diesen Ort nicht ab.',
+    refused: 'Polleninformation lehnt die Anfrage für {names} ab: Prüfe Position und Land.',
     initFailed: 'Die Integration konnte nicht starten: Sieh in ihre Logs.',
   },
   es: {
@@ -177,6 +181,7 @@ export const STATUS = {
       'Aún no hay ningún lugar: añada uno en la configuración (Nombre: latitud, longitud).',
     invalidLocations: 'Lugares no reconocidos: {names}. Formato: Nombre: latitud, longitud.',
     noData: 'No hay datos de polen para {names}: el servicio no cubre este país o este lugar.',
+    refused: 'Polleninformation rechaza la petición para {names}: compruebe la posición y el país.',
     initFailed: 'La integración no ha podido arrancar: consulte sus registros.',
   },
 };

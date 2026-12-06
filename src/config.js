@@ -34,8 +34,9 @@ export const REFRESH_HOURS = ['3', '4', '6', '8', '12'];
 // Days of the per-pollen forecast: today, then up to three more days.
 export const FORECAST_DAYS = ['1', '2', '3', '4'];
 
-// Fair use: 5 locations every 3 hours is 40 requests a day.
-export const MAX_LOCATIONS = 5;
+// Fair use (3 locations every 3 hours is 24 requests a day), and the core's
+// 300 states a minute: 3 locations of 18 pollens over 4 days republish 231.
+export const MAX_LOCATIONS = 3;
 
 export const DEFAULT_CONFIG = {
   api_key: '',

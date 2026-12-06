@@ -39,7 +39,7 @@ y guarde. Después, cree los dispositivos en la pestaña **Descubrir**.
 | Ajuste                      | Por defecto  | Función                                                                   |
 | --------------------------- | ------------ | ------------------------------------------------------------------------- |
 | Clave de API                | —            | La clave personal que le envió el servicio.                               |
-| Lugares                     | —            | Los lugares que vigilar, ver más abajo. Hasta 5.                          |
+| Lugares                     | —            | Los lugares que vigilar, ver más abajo. Hasta 3.                          |
 | País                        | Austria      | País de la previsión, para los lugares sin código de país propio.         |
 | Pólenes seguidos            | (vacío)      | Vacío: todos los pólenes del país. Vale también para dominante y escenas. |
 | Días por polen              | Hoy y mañana | Una función por polen y por día: de 1 a 4 días.                           |
@@ -120,8 +120,7 @@ de polen, modelos y los diarios de síntomas del Pollentagebuch). Las condicione
 - la clave es personal y gratuita para uso no comercial; el uso comercial no está permitido;
 - basta con una petición cada 4 horas aproximadamente, y el servicio puede bloquear un uso
   desproporcionado: la integración pregunta cada 4 horas por defecto, nunca más a menudo que cada 3
-  horas, y solo para los lugares cuyo dispositivo existe (más una única petición al añadir un
-  lugar);
+  horas, y solo para los lugares cuyo dispositivo existe (más una petición para un lugar aún sin previsión, para la pestaña Descubrir);
 - se cita el origen de los datos, como piden las condiciones para las aplicaciones públicas
   (leyenda del widget).
 

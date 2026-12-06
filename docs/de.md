@@ -40,7 +40,7 @@ speichere. Lege dann die Geräte im Tab **Entdecken** an.
 | Einstellung              | Standard         | Bedeutung                                                             |
 | ------------------------ | ---------------- | --------------------------------------------------------------------- |
 | API-Schlüssel            | —                | Der persönliche Schlüssel, den der Dienst dir geschickt hat.          |
-| Orte                     | —                | Die zu beobachtenden Orte, siehe unten. Höchstens 5.                  |
+| Orte                     | —                | Die zu beobachtenden Orte, siehe unten. Höchstens 3.                  |
 | Land                     | Österreich       | Land der Vorhersage, für Orte ohne eigenen Ländercode.                |
 | Verfolgte Pollen         | (leer)           | Leer: alle Pollen des Landes. Gilt auch für Hauptpollen und Auslöser. |
 | Tage pro Pollenart       | Heute und morgen | Eine Funktion pro Pollenart und Tag: 1 bis 4 Tage.                    |
@@ -121,7 +121,7 @@ Pollenfallen, Modelle und die Beschwerdedaten des Pollentagebuchs). Die Bedingun
   ist nicht erlaubt;
 - etwa eine Anfrage alle 4 Stunden reicht, und der Dienst kann unverhältnismäßige Nutzung sperren:
   Die Integration fragt standardmäßig alle 4 Stunden, nie öfter als alle 3 Stunden, und nur für
-  die Orte, deren Gerät existiert (plus eine einzige Anfrage, wenn ein Ort hinzukommt);
+  die Orte, deren Gerät existiert (plus eine Anfrage für einen Ort ohne Vorhersage, für den Tab Entdecken);
 - die Herkunft der Daten wird genannt, wie es die Bedingungen für öffentliche Anwendungen
   verlangen (Bildunterschrift des Widgets).
 

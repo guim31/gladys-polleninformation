@@ -41,7 +41,7 @@ et enregistrez. Créez ensuite les appareils dans l’onglet **Découverte**.
 | Réglage                  | Défaut                | Rôle                                                                        |
 | ------------------------ | --------------------- | --------------------------------------------------------------------------- |
 | Clé d’API                | —                     | La clé personnelle que le service vous a envoyée.                           |
-| Lieux                    | —                     | Les endroits à surveiller, voir plus bas. 5 au plus.                        |
+| Lieux                    | —                     | Les endroits à surveiller, voir plus bas. 3 au plus.                        |
 | Pays                     | Autriche              | Pays de la prévision, pour les lieux sans code pays propre.                 |
 | Pollens suivis           | (vide)                | Vide : tous les pollens du pays. Vaut aussi pour le dominant et les scènes. |
 | Jours par pollen         | Aujourd’hui et demain | Une fonctionnalité par pollen et par jour : 1 à 4 jours.                    |
@@ -124,8 +124,7 @@ service :
   interdit ;
 - environ une requête toutes les 4 heures suffit, et le service peut bloquer un usage
   disproportionné : l’intégration interroge toutes les 4 heures par défaut, jamais plus souvent
-  que toutes les 3 heures, et seulement pour les lieux dont l’appareil existe (plus une requête
-  unique à l’ajout d’un lieu) ;
+  que toutes les 3 heures, et seulement pour les lieux dont l’appareil existe (plus une requête pour un lieu encore sans prévision, pour l’onglet Découverte) ;
 - l’origine des données est citée, comme les conditions le demandent pour les applications
   publiques (légende du widget).
 

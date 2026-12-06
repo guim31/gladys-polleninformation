@@ -12,6 +12,7 @@ import {
   MUENCHEN_ID,
   WIEN_ID,
   create,
+  createApi,
   createWorld,
   discovered,
   featureId,
@@ -299,4 +300,42 @@ test('the widget: valid in four languages, the name given in Gladys, the hidden 
     settings: { location: discovered(world, WIEN_ID).external_id },
   });
   assert.match(gone.data.content.components[0].text, /no longer followed/);
+});
+
+test('an outage pauses every location for 15 minutes, not one request per tick', async (t) => {
+  const world = await createWorld({ config: { refresh_hours: '3' } });
+  t.after(() => world.app.stop());
+  await create(world, WIEN_ID);
+  await create(world, MUENCHEN_ID);
+  world.api.down = 'network';
+  await tick(world, 3 * 60);
+  const first = world.api.requests.length;
+  for (let i = 0; i < 2; i += 1) {
+    await tick(world, 5);
+  }
+  assert.equal(world.api.requests.length, first, 'nothing during the pause');
+  assert.equal(world.fake.connectionStatus.connected, false);
+  world.api.down = false;
+  await tick(world, 5);
+  assert.equal(world.api.requests.length, first + 2);
+  assert.deepEqual(world.fake.connectionStatus, { connected: true });
+});
+
+test('a long dominant pollen name still fits the value tile', async (t) => {
+  const api = createApi();
+  api.answers.DE.contamination.unshift({
+    poll_id: 326,
+    poll_title: 'Edelkastanie (Castanea)',
+    contamination_1: 4,
+    contamination_2: 4,
+    contamination_3: 4,
+    contamination_4: 4,
+  });
+  const world = await createWorld({ api });
+  t.after(() => world.app.stop());
+  await create(world, MUENCHEN_ID);
+  const ack = await world.fake.widgetGet('pollen_forecast', { language: 'en' });
+  assert.deepEqual(validateWidgetContent(ack.data.content), []);
+  const tile = ack.data.content.components.find((c) => c.icon === 'feather' && c.type === 'value');
+  assert.equal(tile.value, 'Sweet chest…');
 });
