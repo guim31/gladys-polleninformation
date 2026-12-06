@@ -273,7 +273,7 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
 - La clé est dans l'URL : **ne jamais journaliser l'URL** ni la mettre dans un message d'erreur.
 - Réponse : `contamination[]` (`poll_id`, `poll_title`, `contamination_1..4` de 0 à 4), `allergyrisk`
   (`allergyrisk_1..4` de 0 à 10), `allergyrisk_hourly` (`_1..4`, 24 valeurs). Mauvaise clé :
-  `{ error: "invalid api key" }`, statut HTTP non documenté (200 comme 401/403 compris). Pays sans
+  `{ error: "invalid api key" }` en HTTP 200 (vérifié en direct le 06/12/2026 avec une fausse clé ; 401/403 compris aussi). Pays sans
   données : liste vide (en 2026, seuls AT, CH, DE, SE renvoyaient des données). Valeurs parfois
   décimales ou hors échelle (krissen) : arrondies et bornées.
 - `contamination_1` est « aujourd'hui » **au jour de la requête** : après minuit, le monitor décale

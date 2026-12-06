@@ -12,8 +12,9 @@
 //                       load of each pollen today and the 3 next days, 0 to 4
 //   allergyrisk         { allergyrisk_1 … _4 }: allergy risk per day, 0 to 10
 //   allergyrisk_hourly  { allergyrisk_hourly_1 … _4 }: 24 hourly values, 0 to 10
-// A wrong key answers `{ error: "invalid api key" }` (the documentation gives
-// no HTTP status: both a 200 and a 401/403 are understood). A country without
+// A wrong key answers `{ error: "invalid api key" }` with an HTTP 200 (checked
+// against the live service on 06/12/2026 with a bogus key; 401/403 are
+// understood too). A country without
 // data answers an empty `contamination` list.
 // -----------------------------------------------------------------------------
 
