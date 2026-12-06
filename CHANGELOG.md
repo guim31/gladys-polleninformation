@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 ### Added
 
 - Pollen load (0 to 4) and allergy risk (0 to 10) of the Austrian Pollen
@@ -24,3 +26,6 @@ the notes of the version's GitHub Release.
   in the air.
 - "Check the key" action.
 - English, French, German and Spanish texts and documentation.
+
+[Unreleased]: https://github.com/guim31/gladys-polleninformation/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/guim31/gladys-polleninformation/releases/tag/v1.0.0
