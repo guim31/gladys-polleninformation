@@ -32,15 +32,18 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
-src/scenes.js                     scene action handlers (manifest `scene_actions`)
-src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/app.js                        registers every handler (actions, scene action, widget) on the monitor
+src/monitor.js                    locations, requests and fair use, states, day change, scene trigger
+src/api.js                        Polleninformation API client: request, parsing, error kinds
+src/devices.js                    Gladys device of a location: features, names, external ids
+src/pollens.js                    the known poll_ids and their names in four languages
+src/widgets.js                    dashboard widget `pollen_forecast`
+src/messages.js                   every text of the container, four languages; day helpers
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
-gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+src/store.js                      /data persistence (forecasts, scene events sent)
+gladys-assistant-integration.json manifest: name, config_schema, actions, scenes, widget...
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys (en and fr mandatory)
+test/                             node --test, against the SDK's fake Gladys and a fake API
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 
@@ -259,3 +262,27 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
 - Docs `en`, `fr`, `de`, `es` avec les mêmes sections.
 - Chauffe, ouverture, sécurité : ne rien rendre pilotable « comme un thermostat » ou par un assistant
   vocal quand une erreur serait dangereuse (leçon d'OctoPrint).
+
+## Polleninformation (propre à ce dépôt)
+
+- API : `GET https://www.polleninformation.at/api/forecast/public?country=&lang=&latitude=&longitude=&apikey=`
+  (doc : polleninformation.at/en/data-interface). Clé personnelle gratuite sur demande, **usage
+  commercial interdit**, attribution « Austrian Pollen Information Service, www.polleninformation.at »
+  pour une appli publique (légende du widget). Environ une requête toutes les 4 h : jamais moins de
+  3 h, 5 lieux au plus, et seuls les lieux créés sont réinterrogés.
+- La clé est dans l'URL : **ne jamais journaliser l'URL** ni la mettre dans un message d'erreur.
+- Réponse : `contamination[]` (`poll_id`, `poll_title`, `contamination_1..4` de 0 à 4), `allergyrisk`
+  (`allergyrisk_1..4` de 0 à 10), `allergyrisk_hourly` (`_1..4`, 24 valeurs). Mauvaise clé :
+  `{ error: "invalid api key" }`, statut HTTP non documenté (200 comme 401/403 compris). Pays sans
+  données : liste vide (en 2026, seuls AT, CH, DE, SE renvoyaient des données). Valeurs parfois
+  décimales ou hors échelle (krissen) : arrondies et bornées.
+- `contamination_1` est « aujourd'hui » **au jour de la requête** : après minuit, le monitor décale
+  (jour stocké `day`, `daysBetween`) jusqu'à la requête suivante ; au-delà de 4 jours, plus rien.
+- Échelles exactes en `counter-sensor/integer` (0-4 et 0-10) : `risk/integer` du cœur ne nomme
+  que 0-3 et afficherait « Inconnu » pour un 4.
+- Identifiants : appareil = position arrondie à 2 décimales ; fonctionnalités `risk_d<n>`,
+  `dominant`, `pollen_<poll_id>_d<n>` (figés).
+- Déclencheur `pollen_level_reached` : un événement par (lieu, pollen, date, jour, niveau), tous les
+  niveaux franchis d'un coup (filtres à égalité seulement), mémoire dans `/data`.
+- Fixtures : `vienna-2026-08-17.json` est une **vraie** réponse (ckadluba/ha-polleninformation-at,
+  Apache-2.0) ; `munich-spring-synthetic.json` est synthétique.

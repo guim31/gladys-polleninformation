@@ -30,6 +30,13 @@ Gladys before reporting a problem.
 
 In scope: the code of this repository and the Docker image it publishes.
 
+The integration stores in `/data` only the last forecast of each location
+(position, country, pollen loads) and the scene events already sent. The API
+key is kept by Gladys as a secret field; the integration sends it only to
+`https://www.polleninformation.at`, in the query string as the service
+requires, and never writes it to the logs nor to `/data`. The only network
+traffic is outgoing HTTPS to that host.
+
 Out of scope: Gladys Assistant itself (see its
 [security policy](https://github.com/GladysAssistant/Gladys/security/policy)),
-and the third-party services and devices the integration talks to.
+and the Polleninformation service.

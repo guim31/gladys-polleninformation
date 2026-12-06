@@ -1,0 +1,86 @@
+{
+  "contamination": [
+    {
+      "poll_id": 2,
+      "poll_title": "Birke (Betula)",
+      "contamination_1": 3,
+      "contamination_2": 4,
+      "contamination_3": 2,
+      "contamination_4": 1
+    },
+    {
+      "poll_id": 4,
+      "poll_title": "Esche (Fraxinus)",
+      "contamination_1": 2,
+      "contamination_2": 2,
+      "contamination_3": 1,
+      "contamination_4": 0
+    },
+    {
+      "poll_id": 5,
+      "poll_title": "Gräser (Poaceae)",
+      "contamination_1": 1,
+      "contamination_2": 1,
+      "contamination_3": 2,
+      "contamination_4": 2
+    },
+    {
+      "poll_id": 1,
+      "poll_title": "Erle (Alnus)",
+      "contamination_1": 0,
+      "contamination_2": 0,
+      "contamination_3": 0,
+      "contamination_4": 0
+    },
+    {
+      "poll_id": 3,
+      "poll_title": "Hasel (Corylus)",
+      "contamination_1": 0,
+      "contamination_2": 0,
+      "contamination_3": 0,
+      "contamination_4": 0
+    },
+    {
+      "poll_id": 23,
+      "poll_title": "Pilzsporen (Alternaria)",
+      "contamination_1": 0,
+      "contamination_2": 1,
+      "contamination_3": 1,
+      "contamination_4": 1
+    },
+    {
+      "poll_id": 7,
+      "poll_title": "Beifuß (Artemisia)",
+      "contamination_1": 0,
+      "contamination_2": 0,
+      "contamination_3": 0,
+      "contamination_4": 0
+    },
+    {
+      "poll_id": 6,
+      "poll_title": "Ragweed (Ambrosia)",
+      "contamination_1": 0,
+      "contamination_2": 0,
+      "contamination_3": 0,
+      "contamination_4": 0
+    }
+  ],
+  "allergyrisk": {
+    "allergyrisk_1": 6,
+    "allergyrisk_2": 9,
+    "allergyrisk_3": 4,
+    "allergyrisk_4": 2
+  },
+  "allergyrisk_hourly": {
+    "allergyrisk_hourly_1": [
+      3, 3, 3, 3, 3, 4, 5, 6, 7, 8, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3
+    ],
+    "allergyrisk_hourly_2": [
+      4, 4, 4, 4, 4, 4, 7, 8, 9, 9, 9, 9, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4
+    ],
+    "allergyrisk_hourly_3": [
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "allergyrisk_hourly_4": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  }
+}
